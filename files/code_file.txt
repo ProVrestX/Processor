@@ -1,0 +1,20 @@
+push 3
+pop [1]
+push 3
+push [1]
+sub
+push 0
+je Mark_0
+pop
+pop
+push 2
+push 1
+push [1]
+sub
+mul
+pop [1]
+Mark_0:
+push [1]
+pop [2]
+dump
+hlt

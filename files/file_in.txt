@@ -1,0 +1,32 @@
+push 30
+push 70
+add
+push 80
+push 60
+sub
+div
+out
+push 3
+push 0
+point:
+pop
+pop fx
+push 3
+push 1
+push fx
+sub
+out
+push 0
+jne point
+pop
+pop
+pop cx
+push cx
+pop ax
+push ax+-2
+dump
+pop [ax+2]               
+pop [cx]
+dump
+puts "hi"
+hlt

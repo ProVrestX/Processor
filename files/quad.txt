@@ -1,0 +1,97 @@
+in
+in
+in
+pop cx
+pop bx
+pop ax
+
+call get_d
+
+call get_x1
+call get_x2
+
+push 1000
+push xx
+div
+out
+
+push 1000
+push yx
+div
+out
+
+hlt
+
+
+get_d:
+
+push ax
+push cx
+push 4
+mul
+mul
+
+push bx
+push bx
+mul
+
+sub
+
+push 0
+jg err_d
+pop
+
+push 1000
+mul
+out
+pop dx
+ret
+
+
+get_x1:
+
+push 2
+
+push 1000
+push dx
+div
+sqrt
+
+push bx
+push -1
+mul
+
+add
+div
+push 1000
+mul
+pop xx
+ret
+
+
+get_x2:
+
+push 2
+
+push 1000
+push dx
+div
+sqrt
+
+push bx
+push -1
+mul
+
+sub
+div
+push 1000
+mul
+pop yx
+ret
+
+
+err_d:
+puts "D<0"
+hlt
+
+

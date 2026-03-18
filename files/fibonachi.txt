@@ -1,0 +1,48 @@
+in
+pop nx
+call start
+push ax
+out
+dump
+hlt
+
+
+start:
+
+push nx
+
+push 0
+je is0
+pop
+
+push 1
+je is1
+pop
+
+push 1
+push nx
+sub
+pop nx
+call start
+
+pop nx
+push 2
+push nx
+sub
+pop nx
+call start
+
+ret
+
+
+is0:
+pop
+pop
+ret
+
+is1:
+pop
+push ax
+add
+pop ax
+ret

@@ -1,0 +1,32 @@
+in
+pop ax
+call fact
+push nx
+out
+dump
+hlt
+
+
+fact:
+
+push ax
+
+push 1
+je end
+pop
+
+push 1
+push ax
+sub
+pop ax
+call fact
+
+push nx
+mul
+pop nx
+ret
+
+end:
+pop
+pop nx
+ret
